@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { empresa, equipo } from '../data/empresa';
+import { empresa, equipo, titular } from '../data/empresa';
 import { proyectos } from '../data/proyectos';
 
 const [destacado, ...otros] = proyectos;
@@ -49,12 +49,41 @@ const pasos = [
     texto: 'Capacitamos a tu equipo, ponemos el sistema en marcha y quedamos para el soporte y las mejoras.',
   },
 ];
+
+// Datos del negocio para buscadores (schema.org). Salen de src/data/empresa.ts.
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: empresa.nombre,
+  slogan: empresa.bajada,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  email: empresa.email,
+  telephone: `+${empresa.whatsapp}`,
+  founder: { '@type': 'Person', name: titular.nombre },
+  taxID: titular.ruc,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: titular.calle,
+    addressLocality: titular.localidad,
+    addressRegion: titular.departamento,
+    addressCountry: 'PY',
+  },
+  areaServed: 'PY',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '07:00',
+    closes: '18:00',
+  },
+};
 ---
 
 <Base
   titulo="Nexora Development — Next generation technology"
   descripcion="Desarrollamos sistemas web, integraciones y asistentes con inteligencia artificial hechos a la medida de cada organización. Paraguay."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
   <header class="sticky top-0 z-40 border-b border-linea/70 bg-niebla/90 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
       <a href="/" aria-label="Nexora Development, inicio"><Logo animado /></a>
@@ -64,7 +93,7 @@ const pasos = [
         <a class="hover:text-medianoche" href="#como-trabajamos">Cómo trabajamos</a>
         <a class="hover:text-medianoche" href="#equipo">Equipo</a>
       </nav>
-      <a href="#contacto" class="rounded-full bg-medianoche px-4 py-2 text-sm font-semibold text-niebla hover:bg-medianoche-2">
+      <a href="#contacto" class="py-2 text-sm font-semibold text-medianoche underline decoration-azul decoration-2 underline-offset-[6px] hover:decoration-medianoche">
         Escribinos
       </a>
     </div>
@@ -94,10 +123,10 @@ const pasos = [
               <span class="size-2 rounded-full bg-white/20"></span>
               <span class="size-2 rounded-full bg-white/20"></span>
             </div>
-            <img src="/proyectos/govly-panel.jpg" alt="Panel de administración de Govly con lo recaudado en el mes, impuestos pendientes y pagos" width="1600" height="1000" fetchpriority="high" class="block h-auto w-full" />
+            <img src="/proyectos/govly-panel.webp" alt="Panel de administración de Govly con lo recaudado en el mes, impuestos pendientes y pagos" width="1600" height="1000" fetchpriority="high" class="block h-auto w-full" />
           </figure>
           <figure class="absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[1.4rem] border-[5px] border-medianoche bg-medianoche shadow-[0_25px_60px_-15px_rgba(18,26,43,0.55)]">
-            <img src="/proyectos/govly-celular.jpg" alt="Portal del ciudadano de Govly en el celular" width="780" height="1688" class="block h-auto w-full" />
+            <img src="/proyectos/govly-celular.webp" alt="Portal del ciudadano de Govly en el celular" width="780" height="1688" class="block h-auto w-full" />
           </figure>
         </a>
       </div>
@@ -262,7 +291,7 @@ const pasos = [
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-4 py-8 text-sm text-niebla/60 sm:px-6">
       <Logo oscuro />
       <p>{empresa.bajada}. {empresa.ciudad}, {new Date().getFullYear()}.</p>
-      <a href="/privacidad" class="hover:text-niebla">Política de privacidad</a>
+      <span class="flex gap-5"><a href="/aviso-legal" class="hover:text-niebla">Aviso legal</a><a href="/privacidad" class="hover:text-niebla">Política de privacidad</a></span>
     </div>
   </footer>
 </Base>

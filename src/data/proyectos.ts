@@ -30,7 +30,7 @@ export const proyectos: Proyecto[] = [
     ],
     tecnologias: ['React', 'NestJS', 'PostgreSQL', 'Redis'],
     imagen: {
-      src: '/proyectos/sistema-municipal.jpg',
+      src: '/proyectos/sistema-municipal.webp',
       alt: 'Pantalla de inicio del portal del ciudadano de Govly en la Municipalidad de Pilar',
     },
     enlace: { texto: 'Probar la demo', url: 'https://pilar-demo.pages.dev' },

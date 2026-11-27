@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { empresa } from '../data/empresa';
+import { empresa, titular } from '../data/empresa';
 
 // Política de privacidad de la web y de Govly (Meta la pide para publicar la app de WhatsApp).
 // Al cambiar el texto, actualizar la fecha.
-const actualizada = '20 de noviembre de 2026';
+const actualizada = '27 de noviembre de 2026';
 ---
 
 <Base
@@ -31,7 +31,10 @@ const actualizada = '20 de noviembre de 2026';
           de gestión municipal que usan las municipalidades para atender a sus ciudadanos: trámites, pagos, expedientes, consultas y avisos
           (por correo, notificaciones y WhatsApp).
         </p>
-        <p>Para cualquier pregunta sobre esta política o sobre tus datos, escribinos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.</p>
+        <p>
+          El titular de {empresa.nombre} es <strong>{titular.nombre}</strong> ({titular.tipo}), RUC {titular.ruc}, con domicilio en {titular.domicilio}.
+        </p>
+        <p>Para cualquier pregunta sobre esta política o sobre tus datos, escribinos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a> o al WhatsApp {empresa.whatsappVisible} ({empresa.horario.toLowerCase()}).</p>
       </section>
 
       <section>
@@ -41,7 +44,17 @@ const actualizada = '20 de noviembre de 2026';
           cuánto tiempo se guarda. {empresa.nombre} es la <strong>encargada</strong>: opera el sistema por cuenta de la municipalidad y solo usa
           los datos para prestarle ese servicio. No vendemos datos personales ni los usamos para publicidad.
         </p>
-        <p>En esta página web, {empresa.nombre} es la responsable de lo que nos mandes al escribirnos.</p>
+        <p>En esta página web, {titular.nombre} es el responsable de lo que nos mandes al escribirnos.</p>
+      </section>
+
+      <section id="esta-web">
+        <h2>Qué recoge esta página web</h2>
+        <ul>
+          <li><strong>No tiene formularios ni cuentas:</strong> no pide ni guarda datos tuyos.</li>
+          <li><strong>No usa cookies ni píxeles de publicidad.</strong> Para contar visitas usamos Cloudflare Web Analytics, que no guarda cookies ni datos que te identifiquen: solo cuántas personas entran, a qué páginas y desde qué tipo de dispositivo y país.</li>
+          <li><strong>Si nos escribís</strong> por correo o por WhatsApp, recibimos lo que nos mandes (nombre, correo o número y el mensaje) y lo usamos solo para responderte y, si avanzamos, preparar un presupuesto. Esos mensajes quedan en Gmail (Google) y en WhatsApp (Meta).</li>
+          <li><strong>Datos técnicos:</strong> la página está alojada en Cloudflare, que registra la dirección IP y el navegador de cada visita para entregarla y protegerla de ataques.</li>
+        </ul>
       </section>
 
       <section>
@@ -136,6 +149,7 @@ const actualizada = '20 de noviembre de 2026';
     <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-niebla/60 sm:px-6">
       <Logo oscuro />
       <p>{empresa.bajada}. {empresa.ciudad}, {new Date().getFullYear()}.</p>
+      <a href="/aviso-legal" class="hover:text-niebla">Aviso legal</a>
     </div>
   </footer>
 </Base>
