@@ -122,7 +122,7 @@ const datosEstructurados = {
   descripcion="Desarrollamos sistemas web, integraciones y asistentes con inteligencia artificial hechos a la medida de cada organización. Paraguay."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
-  <header id="encabezado" class="sticky top-0 z-40 border-b border-transparent bg-niebla/80 backdrop-blur transition-[border-color,box-shadow] duration-300 data-[bajo]:border-linea/70 data-[bajo]:shadow-[0_8px_30px_-18px_rgba(18,26,43,0.35)]">
+  <header id="encabezado" class="sticky top-0 z-40 border-b border-transparent bg-niebla/95 transition-[border-color,box-shadow] duration-300 data-[bajo]:border-linea/70 data-[bajo]:shadow-[0_8px_30px_-18px_rgba(18,26,43,0.35)]">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
       <a href="/" aria-label="Nexora Development, inicio"><Logo animado /></a>
       <nav aria-label="Principal" class="hidden items-center gap-7 text-[0.95rem] text-gris md:flex">
@@ -140,7 +140,7 @@ const datosEstructurados = {
 
   <main id="contenido">
     <!-- Inicio: el título junto a capturas reales de Govly (panel en la computadora y portal en el celular). -->
-    <section class="relative isolate overflow-hidden">
+    <section id="inicio" class="relative isolate overflow-hidden">
      <div class="fondo-inicio" aria-hidden="true"><span class="mancha mancha-1"></span><span class="mancha mancha-2"></span></div>
      <div class="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
       <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
@@ -182,7 +182,7 @@ const datosEstructurados = {
 
     <!-- Cinta de tecnologías -->
     <section aria-label="Tecnologías que usamos" class="border-y border-linea bg-white py-5">
-      <div class="cinta overflow-hidden">
+      <div id="cinta" class="cinta overflow-hidden">
         <ul class="cinta-pista gap-12 pr-12 font-display text-lg font-semibold whitespace-nowrap text-gris/80">
           {tecnologias.map((t) => <li>{t}</li>)}
           {tecnologias.map((t) => <li aria-hidden="true">{t}</li>)}
@@ -434,16 +434,35 @@ const datosEstructurados = {
     document.querySelectorAll('[data-contar]').forEach((el) => contador.observe(el));
   }
 
+  // Frena las animaciones continuas (manchas, celular, cinta) cuando no están en pantalla.
+  const pausa = new IntersectionObserver((entradas) => {
+    for (const e of entradas) e.target.classList.toggle('pausado', !e.isIntersecting);
+  });
+  ['inicio', 'cinta'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) pausa.observe(el);
+  });
+
   const encabezado = document.getElementById('encabezado');
   const flotante = document.getElementById('whatsapp-flotante');
+  // El botón aparece después del inicio y se esconde en "Contacto", donde ya está el de WhatsApp.
+  let enContacto = false;
   const contacto = document.getElementById('contacto');
-  const alBajar = () => {
+  if (contacto) new IntersectionObserver(([e]) => ((enContacto = e.isIntersecting), alBajar())).observe(contacto);
+  let pendiente = false;
+  function alBajar() {
     const y = scrollY;
     encabezado?.toggleAttribute('data-bajo', y > 8);
-    // El botón aparece después del inicio y se esconde en "Contacto", donde ya está el de WhatsApp.
-    const enContacto = contacto ? contacto.getBoundingClientRect().top < innerHeight : false;
     flotante?.toggleAttribute('data-ver', y > 500 && !enContacto);
-  };
-  addEventListener('scroll', alBajar, { passive: true });
+  }
+  addEventListener(
+    'scroll',
+    () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => ((pendiente = false), alBajar()));
+    },
+    { passive: true },
+  );
   alBajar();
 </script>
