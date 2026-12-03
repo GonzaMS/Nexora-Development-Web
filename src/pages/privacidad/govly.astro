@@ -1,0 +1,154 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { empresa, titular } from '../../data/empresa';
+
+// Política de privacidad de Govly (Meta la pide para publicar la app de WhatsApp: es la URL cargada en la app).
+// La de la web de Nexora está en ../privacidad.astro.
+// Al cambiar el texto, actualizar la fecha.
+const actualizada = '27 de noviembre de 2026';
+const indice = [
+  { id: 'quienes-somos', titulo: 'Quiénes somos' },
+  { id: 'responsable', titulo: 'Quién es responsable' },
+  { id: 'datos', titulo: 'Qué datos tratamos' },
+  { id: 'para-que', titulo: 'Para qué los usamos' },
+  { id: 'whatsapp', titulo: 'WhatsApp' },
+  { id: 'compartir', titulo: 'Con quién se comparten' },
+  { id: 'plazo', titulo: 'Cuánto tiempo se guardan' },
+  { id: 'proteccion', titulo: 'Cómo los protegemos' },
+  { id: 'eliminar', titulo: 'Tus derechos' },
+  { id: 'cambios', titulo: 'Cambios' },
+];
+---
+
+<Legal
+  titulo={`Política de privacidad de Govly · ${empresa.nombre}`}
+  descripcion={`Cómo se tratan los datos personales de los ciudadanos en Govly, el sistema de gestión municipal de ${empresa.nombre}.`}
+  h1="Política de privacidad de Govly"
+  bajada={`Para ciudadanos que usan Govly, el sistema de gestión municipal que hacemos: trámites, pagos, consultas y avisos de tu municipalidad.`}
+  actualizada={actualizada}
+  indice={indice}
+>
+  <div class="mb-14 grid gap-4 sm:grid-cols-3">
+    {[
+      { t: 'No vendemos datos', d: 'Ni los usamos para publicidad. Solo para prestar el servicio.', i: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+      { t: 'Tu municipalidad decide', d: 'Ella es la responsable de tus datos; nosotros operamos el sistema por su cuenta.', i: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>' },
+      { t: 'Vos decidís', d: 'Podés pedir ver, corregir o borrar tus datos cuando quieras.', i: '<path d="M20 6 9 17l-5-5"/>' },
+    ].map((c, n) => (
+      <div class="entrar rounded-2xl border border-linea bg-white p-5" style={`--d:${300 + n * 80}ms`}>
+        <svg class="size-9 rounded-lg bg-azul/10 p-2 text-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.i}></svg>
+        <p class="mt-3 font-display font-bold">{c.t}</p>
+        <p class="mt-1 text-sm leading-relaxed text-gris">{c.d}</p>
+      </div>
+    ))}
+  </div>
+  <div class="politica">
+      <section id="quienes-somos">
+        <h2>Quiénes somos</h2>
+        <p>
+          {empresa.nombre} es un equipo de desarrollo de software de {empresa.ciudad}. Hacemos <strong>Govly</strong>, un sistema
+          de gestión municipal que usan las municipalidades para atender a sus ciudadanos: trámites, pagos, expedientes, consultas y avisos
+          (por correo, notificaciones y WhatsApp).
+        </p>
+        <p>
+          El titular de {empresa.nombre} es <strong>{titular.nombre}</strong> ({titular.tipo}), RUC {titular.ruc}, con domicilio en {titular.domicilio}.
+        </p>
+        <p>Para cualquier pregunta sobre esta política o sobre tus datos, escribinos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a> o al WhatsApp {empresa.whatsappVisible} ({empresa.horario.toLowerCase()}).</p>
+      </section>
+
+      <section id="responsable">
+        <h2>Quién es responsable de tus datos</h2>
+        <p>
+          En Govly, <strong>la municipalidad es la responsable</strong> de los datos de sus ciudadanos: decide qué se pide, para qué se usa y
+          cuánto tiempo se guarda. {empresa.nombre} es la <strong>encargada</strong>: opera el sistema por cuenta de la municipalidad y solo usa
+          los datos para prestarle ese servicio. No vendemos datos personales ni los usamos para publicidad.
+        </p>
+        <p>Si nos escribís por otro motivo o visitás nuestra página, vale la <a href="/privacidad">política de privacidad de {empresa.nombre}</a>.</p>
+      </section>
+
+      <section id="datos">
+        <h2>Qué datos se tratan en Govly</h2>
+        <ul>
+          <li><strong>Identificación:</strong> nombre, número de cédula y, si la municipalidad lo pide para crear la cuenta, una foto de la cédula.</li>
+          <li><strong>Contacto:</strong> número de celular y correo electrónico.</li>
+          <li><strong>Trámites y pagos:</strong> los trámites, expedientes, tributos y pagos que hacés con la municipalidad.</li>
+          <li><strong>Mensajes:</strong> las consultas que mandás desde el portal o por WhatsApp, y las respuestas de la municipalidad.</li>
+          <li><strong>Datos técnicos:</strong> dirección IP, navegador, fecha y hora de ingreso, y registro de quién consultó tus datos dentro del sistema.</li>
+        </ul>
+      </section>
+
+      <section id="para-que">
+        <h2>Para qué los usamos</h2>
+        <ul>
+          <li>Que puedas hacer trámites, pagar y seguir tus expedientes con la municipalidad.</li>
+          <li>Avisarte novedades de tus trámites, vencimientos y comunicados de la municipalidad.</li>
+          <li>Responder tus consultas, incluidas las que mandás por WhatsApp.</li>
+          <li>Proteger el sistema: detectar accesos indebidos, prevenir fraudes y corregir errores.</li>
+          <li>Cumplir obligaciones legales de la municipalidad.</li>
+        </ul>
+      </section>
+
+      <section id="whatsapp">
+        <h2>WhatsApp</h2>
+        <p>
+          Govly usa la API oficial de WhatsApp Business de Meta. Si cargás tu celular en tu perfil, la municipalidad puede mandarte por WhatsApp
+          códigos de verificación y avisos de tus trámites. Si respondés a ese número, tu mensaje entra al sistema como una consulta y la contesta
+          una persona de la municipalidad.
+        </p>
+        <p>
+          Para esto, Govly recibe de Meta tu número, tu nombre de perfil de WhatsApp y el contenido de tus mensajes. Meta trata esos datos según
+          sus propias políticas (<a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">política de privacidad de WhatsApp</a>).
+          Podés dejar de recibir mensajes quitando el celular de tu perfil o pidiéndoselo a la municipalidad.
+        </p>
+      </section>
+
+      <section id="compartir">
+        <h2>Con quién se comparten</h2>
+        <p>Solo con proveedores que necesitamos para que el sistema funcione, y solo lo necesario:</p>
+        <ul>
+          <li><strong>Servidores y protección:</strong> servidores en Brasil y Cloudflare (red, protección contra ataques y guardado de archivos).</li>
+          <li><strong>Mensajería:</strong> Meta (WhatsApp) y el proveedor de correo electrónico.</li>
+          <li><strong>Asistente con inteligencia artificial:</strong> si la municipalidad lo activa, las preguntas que le hagas al asistente se procesan con Anthropic.</li>
+          <li><strong>Pagos:</strong> la pasarela de pagos que use la municipalidad, para cobrar los pagos en línea.</li>
+          <li><strong>Monitoreo de errores:</strong> un servicio que nos avisa cuando algo falla, sin datos personales más allá de los técnicos.</li>
+        </ul>
+        <p>Algunos de estos proveedores procesan datos fuera de Paraguay. También compartimos datos cuando lo ordena una autoridad competente.</p>
+      </section>
+
+      <section id="plazo">
+        <h2>Cuánto tiempo se guardan</h2>
+        <p>
+          Mientras tengas una cuenta en el sistema de tu municipalidad y durante el plazo que ella defina según sus obligaciones legales. Pasado ese
+          plazo, los datos se borran o se anonimizan.
+        </p>
+      </section>
+
+      <section id="proteccion">
+        <h2>Cómo los protegemos</h2>
+        <p>
+          Conexiones cifradas, contraseñas guardadas con algoritmos seguros, verificación en dos pasos para el personal, separación de los datos de
+          cada municipalidad, registro de quién consulta datos personales y copias de seguridad cifradas.
+        </p>
+      </section>
+
+      <section id="eliminar">
+        <h2>Tus derechos y cómo pedir que borren tus datos</h2>
+        <p>
+          Según la Ley 7593/2025 de protección de datos personales, podés pedir ver tus datos, corregirlos, que se borren o que se dejen de usar
+          para algo. Podés hacerlo:
+        </p>
+        <ul>
+          <li>Ante tu municipalidad, que es la responsable de tus datos en Govly.</li>
+          <li>Escribiéndonos a <a href={`mailto:${empresa.email}`}>{empresa.email}</a> con tu nombre, tu número de cédula, la municipalidad y lo que pedís. Se lo pasamos a la municipalidad y te respondemos.</li>
+        </ul>
+        <p>
+          Para borrar los datos que llegaron por WhatsApp, mandá el mismo pedido indicando tu número de celular. Algunos datos pueden tener que
+          guardarse por obligaciones legales (por ejemplo, los pagos); en ese caso te lo explicamos.
+        </p>
+      </section>
+
+      <section id="cambios">
+        <h2>Cambios</h2>
+        <p>Si cambiamos esta política, publicamos la nueva versión en esta página con su fecha.</p>
+      </section>
+    </div>
+</Legal>

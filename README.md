@@ -12,7 +12,7 @@ Sitio de la empresa: proyectos, servicios, equipo y contacto. Astro + Tailwind v
 - Textos de servicios y de "Cómo trabajamos": arriba de `src/pages/index.astro`.
 - Colores y tipografías: `src/styles/global.css` (los de la marca, ver `../Nexora Development - marca/LEEME.md`).
 - Diseño de las páginas legales (índice, banda de título): `src/layouts/Legal.astro`. Números de Govly, preguntas frecuentes y cinta de tecnologías: arriba de `src/pages/index.astro` (solo datos reales).
-- Política de privacidad: `src/pages/privacidad.astro` (`/privacidad`; Meta la pide para publicar la app de WhatsApp). Al cambiarla, actualizar la fecha.
+- Política de privacidad: `src/pages/privacidad.astro` (`/privacidad`, la web y quienes nos escriben) y de Govly: `src/pages/privacidad/govly.astro` (`/privacidad/govly`; es la URL que Meta pide para la app de WhatsApp). Al cambiarla, actualizar la fecha.
 
 ## Pendientes (para el lunes 2026-11-30)
 

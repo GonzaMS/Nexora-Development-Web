@@ -106,11 +106,24 @@ const paginas = [
   // Marca en el índice la sección que se está leyendo.
   const enlaces = new Map([...document.querySelectorAll<HTMLElement>('[data-indice]')].map((a) => [a.dataset.indice!, a]));
   const visibles = new Set<string>();
+  const marcar = (id: string) => enlaces.forEach((a, k) => a.toggleAttribute('data-activo', k === id));
+  // Al tocar un enlace del índice queda marcado ese, aunque la página no pueda bajar lo
+  // suficiente (las últimas secciones); se suelta cuando la persona vuelve a desplazarse.
+  let fijado: string | null = null;
+  const soltar = () => (fijado = null);
+  for (const ev of ['wheel', 'touchmove', 'keydown']) addEventListener(ev, soltar, { passive: true });
+  enlaces.forEach((a, id) =>
+    a.addEventListener('click', () => {
+      fijado = id;
+      marcar(id);
+    }),
+  );
   const observador = new IntersectionObserver(
     (entradas) => {
       for (const e of entradas) (e.isIntersecting ? visibles.add : visibles.delete).call(visibles, e.target.id);
+      if (fijado) return;
       const primera = [...enlaces.keys()].find((id) => visibles.has(id));
-      if (primera) enlaces.forEach((a, id) => a.toggleAttribute('data-activo', id === primera));
+      if (primera) marcar(primera);
     },
     { rootMargin: '-20% 0px -60% 0px' },
   );
@@ -118,6 +131,11 @@ const paginas = [
     const s = document.getElementById(id);
     if (s) observador.observe(s);
   });
+  const inicial = decodeURIComponent(location.hash.slice(1));
+  if (enlaces.has(inicial)) {
+    fijado = inicial;
+    marcar(inicial);
+  }
   // En el celular el índice arranca cerrado para no tapar el texto.
   if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.indice')?.removeAttribute('open');
 </script>
