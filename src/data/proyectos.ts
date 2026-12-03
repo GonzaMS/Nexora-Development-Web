@@ -24,7 +24,7 @@ export const proyectos: Proyecto[] = [
       'Trámites en línea con seguimiento del expediente',
       'Pago de impuestos y tasas con pasarela de pago',
       'Consultas por la web y por WhatsApp, con adjuntos',
-      'Asistente con inteligencia artificial para el ciudadano',
+      'Menú automático y reclamos con foto por WhatsApp',
       'Caja, recaudación y reportes para la municipalidad',
       'Preparado para varios municipios con datos separados',
     ],

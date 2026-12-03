@@ -58,8 +58,174 @@ body {
   }
 }
 
+/* ---------- Animaciones de la portada ----------
+   Todo respeta "reducir movimiento" y, sin JavaScript, el contenido se ve igual (la clase `js` la pone Base.astro). */
+
+/* Fondo del inicio: grilla de puntos que se desvanece y dos manchas de color que se mueven despacio. */
+.fondo-inicio {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.fondo-inicio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-medianoche) 18%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 40%, black 30%, transparent 75%);
+}
+.mancha {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+.mancha-1 {
+  width: 38rem;
+  height: 38rem;
+  top: -12rem;
+  right: -8rem;
+  background: var(--color-celeste);
+}
+.mancha-2 {
+  width: 28rem;
+  height: 28rem;
+  bottom: -10rem;
+  left: -8rem;
+  background: var(--color-azul);
+  opacity: 0.18;
+}
+
+/* Texto con degradé de la marca. */
+.degrade {
+  background: linear-gradient(100deg, var(--color-azul), var(--color-celeste) 50%, var(--color-azul));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cinta de tecnologías: la lista va duplicada para que el corrimiento no tenga corte. */
+.cinta {
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.cinta-pista {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mancha-1 {
+    animation: deriva 22s ease-in-out infinite alternate;
+  }
+  .mancha-2 {
+    animation: deriva 28s ease-in-out infinite alternate-reverse;
+  }
+  .degrade {
+    animation: brillo 6s linear infinite;
+  }
+  .flotar {
+    animation: flotar 7s ease-in-out infinite;
+  }
+  .cinta-pista {
+    animation: correr 40s linear infinite;
+  }
+  .cinta:hover .cinta-pista {
+    animation-play-state: paused;
+  }
+
+  /* Entrada del inicio al cargar, escalonada con --d. */
+  .entrar {
+    animation: entrar 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Aparecer al bajar: el script de index.astro agrega `visible`. */
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .revelar.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Línea de cada paso de "Cómo trabajamos", que se dibuja al aparecer. */
+  .js .paso::before {
+    transform: scaleX(0);
+    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--d, 0ms) + 200ms);
+  }
+  .js .paso.visible::before {
+    transform: scaleX(1);
+  }
+}
+
+.paso::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-azul), var(--color-celeste));
+  transform-origin: left;
+}
+
+/* Preguntas frecuentes: la flecha gira al abrir. */
+.pregunta summary {
+  list-style: none;
+  cursor: pointer;
+}
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+.pregunta[open] .flecha {
+  transform: rotate(45deg);
+}
+
+@keyframes deriva {
+  to {
+    transform: translate(-6rem, 4rem) scale(1.15);
+  }
+}
+@keyframes brillo {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes flotar {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes correr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .cinta-pista {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .cinta-pista [aria-hidden='true'] {
+    display: none;
   }
 }

@@ -1,0 +1,198 @@
+---
+// Diseño de las páginas legales (privacidad y aviso legal): banda oscura de título, índice fijo al costado
+// que marca la sección que se está leyendo y el texto numerado. Cada <section> del contenido lleva un `id`
+// que coincide con `indice`.
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+import { empresa } from '../data/empresa';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  h1: string;
+  bajada: string;
+  actualizada: string;
+  indice: { id: string; titulo: string }[];
+}
+const { titulo, descripcion, h1, bajada, actualizada, indice } = Astro.props;
+const actual = Astro.url.pathname.replace(/\/$/, '');
+const paginas = [
+  { href: '/privacidad', texto: 'Política de privacidad' },
+  { href: '/aviso-legal', texto: 'Aviso legal' },
+];
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <header class="sticky top-0 z-40 border-b border-linea/70 bg-niebla/85 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
+      <a href="/" aria-label="Nexora Development, inicio"><Logo /></a>
+      <div class="flex items-center gap-5">
+        <a href="/" class="hidden text-sm font-semibold text-gris hover:text-medianoche sm:inline">← Volver al inicio</a>
+        <a href="/#contacto" class="rounded-full bg-medianoche px-4 py-2 text-sm font-semibold text-niebla transition hover:bg-azul">Agendá una demo</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="oscuro relative isolate overflow-hidden bg-medianoche text-niebla">
+    <div class="fondo-inicio fondo-oscuro" aria-hidden="true"><span class="mancha mancha-1"></span></div>
+    <div class="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16">
+      <nav aria-label="Ubicación" class="entrar text-sm text-niebla/55">
+        <a href="/" class="hover:text-niebla">Inicio</a> <span aria-hidden="true">/</span> Legal
+      </nav>
+      <h1 class="entrar mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl" style="--d:80ms">{h1}</h1>
+      <p class="entrar mt-5 max-w-2xl text-lg leading-relaxed text-niebla/75" style="--d:160ms">{bajada}</p>
+      <div class="entrar mt-8 flex flex-wrap items-center gap-3" style="--d:240ms">
+        {paginas.map((p) => (
+          <a
+            href={p.href}
+            aria-current={actual === p.href ? 'page' : undefined}
+            class="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold text-niebla/70 transition hover:border-celeste hover:text-niebla aria-[current=page]:border-celeste aria-[current=page]:bg-celeste aria-[current=page]:text-medianoche"
+          >
+            {p.texto}
+          </a>
+        ))}
+        <span class="ml-auto text-sm text-niebla/55">Actualizada el {actualizada}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[15rem_1fr] lg:gap-16">
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <details class="indice group rounded-xl border border-linea bg-white lg:border-0 lg:bg-transparent" open>
+        <summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-display text-sm font-bold tracking-[0.15em] text-gris uppercase lg:pointer-events-none lg:px-0 lg:py-0">
+          En esta página
+          <span class="text-azul transition-transform group-open:rotate-45 lg:hidden" aria-hidden="true">+</span>
+        </summary>
+        <ol class="space-y-0.5 border-t border-linea px-2 py-2 text-[0.95rem] lg:mt-4 lg:border-t-0 lg:border-l lg:px-0 lg:py-0">
+          {indice.map((s, i) => (
+            <li>
+              <a
+                href={`#${s.id}`}
+                data-indice={s.id}
+                class="-ml-px flex gap-3 border-l-2 border-transparent px-3 py-1.5 text-gris transition-colors hover:text-medianoche data-[activo]:border-azul data-[activo]:font-semibold data-[activo]:text-medianoche"
+              >
+                <span class="font-display text-xs text-azul tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                {s.titulo}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </aside>
+
+    <main id="contenido" class="min-w-0">
+      <slot />
+
+      <div class="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-medianoche p-8 text-niebla">
+        <div>
+          <p class="font-display text-2xl font-bold">¿Te quedó alguna duda?</p>
+          <p class="mt-1 text-niebla/70">Escribinos y te respondemos en el día ({empresa.horario.toLowerCase()}).</p>
+        </div>
+        <a href={`mailto:${empresa.email}`} class="rounded-full bg-celeste px-6 py-3 font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">Escribinos</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="oscuro bg-medianoche text-niebla">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-niebla/60 sm:px-6">
+      <Logo oscuro />
+      <p>{empresa.bajada}. {empresa.ciudad}, {new Date().getFullYear()}.</p>
+      <span class="flex gap-5">{paginas.map((p) => <a href={p.href} class="hover:text-niebla">{p.texto}</a>)}</span>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Marca en el índice la sección que se está leyendo.
+  const enlaces = new Map([...document.querySelectorAll<HTMLElement>('[data-indice]')].map((a) => [a.dataset.indice!, a]));
+  const visibles = new Set<string>();
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) (e.isIntersecting ? visibles.add : visibles.delete).call(visibles, e.target.id);
+      const primera = [...enlaces.keys()].find((id) => visibles.has(id));
+      if (primera) enlaces.forEach((a, id) => a.toggleAttribute('data-activo', id === primera));
+    },
+    { rootMargin: '-20% 0px -60% 0px' },
+  );
+  enlaces.forEach((_, id) => {
+    const s = document.getElementById(id);
+    if (s) observador.observe(s);
+  });
+  // En el celular el índice arranca cerrado para no tapar el texto.
+  if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.indice')?.removeAttribute('open');
+</script>
+
+<style is:global>
+  .politica {
+    counter-reset: seccion;
+  }
+  .politica > section {
+    scroll-margin-top: 6rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .politica > section + section {
+    padding-top: 2.5rem;
+  }
+  .politica > section:last-child {
+    border-bottom: 0;
+  }
+  .politica h2 {
+    counter-increment: seccion;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .politica h2::before {
+    content: counter(seccion, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--color-azul);
+  }
+  .politica p,
+  .politica ul {
+    margin-top: 0.9rem;
+    max-width: 68ch;
+    color: var(--color-gris);
+    line-height: 1.75;
+  }
+  .politica strong {
+    color: var(--color-medianoche);
+  }
+  .politica ul {
+    list-style: none;
+    padding: 0;
+  }
+  .politica li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .politica li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-azul);
+  }
+  .politica li + li {
+    margin-top: 0.5rem;
+  }
+  .politica a {
+    color: var(--color-azul);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .fondo-oscuro::before {
+    background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  }
+  .fondo-oscuro .mancha-1 {
+    opacity: 0.22;
+  }
+</style>

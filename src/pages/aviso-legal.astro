@@ -1,30 +1,30 @@
 ---
-import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Legal from '../layouts/Legal.astro';
 import { empresa, titular } from '../data/empresa';
 
 // Aviso legal: quién está detrás de la página (Ley 4868/2013 de comercio electrónico).
 // Al cambiar el texto, actualizar la fecha.
 const actualizada = '27 de noviembre de 2026';
+const indice = [
+  { id: 'titular', titulo: 'Titular' },
+  { id: 'esta-pagina', titulo: 'Qué es esta página' },
+  { id: 'uso', titulo: 'Uso de la página' },
+  { id: 'enlaces', titulo: 'Enlaces a otras páginas' },
+  { id: 'datos', titulo: 'Datos personales' },
+  { id: 'ley', titulo: 'Ley aplicable' },
+];
 ---
 
-<Base
+<Legal
   titulo={`Aviso legal · ${empresa.nombre}`}
   descripcion={`Quién es el titular de ${empresa.nombre}, cómo contactarlo y las condiciones de uso de esta página.`}
+  h1="Aviso legal"
+  bajada={`Quién está detrás de esta página, cómo contactarnos y las condiciones para usarla.`}
+  actualizada={actualizada}
+  indice={indice}
 >
-  <header class="border-b border-linea/70 bg-niebla">
-    <div class="mx-auto flex max-w-3xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
-      <a href="/" aria-label="Nexora Development, inicio"><Logo /></a>
-      <a href="/" class="text-sm font-semibold text-gris hover:text-medianoche">Volver al inicio</a>
-    </div>
-  </header>
-
-  <main id="contenido" class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-    <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Aviso legal</h1>
-    <p class="mt-4 text-gris">Última actualización: {actualizada}.</p>
-
-    <div class="politica mt-10 space-y-10 leading-relaxed">
-      <section>
+  <div class="politica">
+      <section id="titular">
         <h2>Titular</h2>
         <ul>
           <li><strong>Nombre comercial:</strong> {empresa.nombre}</li>
@@ -37,7 +37,7 @@ const actualizada = '27 de noviembre de 2026';
         </ul>
       </section>
 
-      <section>
+      <section id="esta-pagina">
         <h2>Qué es esta página</h2>
         <p>
           Es la página informativa de {empresa.nombre}: cuenta qué hacemos, muestra proyectos y ofrece formas de contacto. No vende nada en línea
@@ -45,7 +45,7 @@ const actualizada = '27 de noviembre de 2026';
         </p>
       </section>
 
-      <section>
+      <section id="uso">
         <h2>Uso de la página</h2>
         <p>
           Podés navegarla libremente. Los textos, el logo, el diseño y las capturas de los sistemas son de {empresa.nombre} o se usan con permiso de
@@ -54,57 +54,19 @@ const actualizada = '27 de noviembre de 2026';
         </p>
       </section>
 
-      <section>
+      <section id="enlaces">
         <h2>Enlaces a otras páginas</h2>
         <p>Algunos enlaces llevan a páginas de terceros. No somos responsables de su contenido ni de sus políticas.</p>
       </section>
 
-      <section>
+      <section id="datos">
         <h2>Datos personales</h2>
         <p>Cómo tratamos los datos está en la <a href="/privacidad">política de privacidad</a>.</p>
       </section>
 
-      <section>
+      <section id="ley">
         <h2>Ley aplicable</h2>
         <p>Esta página y este aviso se rigen por las leyes de la República del Paraguay.</p>
       </section>
     </div>
-  </main>
-
-  <footer class="oscuro bg-medianoche text-niebla">
-    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-niebla/60 sm:px-6">
-      <Logo oscuro />
-      <p>{empresa.bajada}. {empresa.ciudad}, {new Date().getFullYear()}.</p>
-      <a href="/privacidad" class="hover:text-niebla">Política de privacidad</a>
-    </div>
-  </footer>
-</Base>
-
-<style>
-  .politica h2 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .politica p,
-  .politica ul {
-    margin-top: 0.85rem;
-    color: var(--color-gris);
-  }
-  .politica strong {
-    color: var(--color-medianoche);
-  }
-  .politica ul {
-    list-style: disc;
-    padding-left: 1.25rem;
-  }
-  .politica li + li {
-    margin-top: 0.4rem;
-  }
-  .politica a {
-    color: var(--color-azul);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-</style>
+</Legal>

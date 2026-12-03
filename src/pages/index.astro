@@ -6,7 +6,45 @@ import { proyectos } from '../data/proyectos';
 
 const [destacado, ...otros] = proyectos;
 const whatsapp =
-  empresa.whatsapp && `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('Hola, quiero contarles sobre un proyecto.')}`;
+  empresa.whatsapp && `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('Hola, quiero agendar una demo de 20 minutos.')}`;
+
+// Cinta de tecnologías que usamos (solo las que están en nuestros proyectos o en el servidor).
+const tecnologias = ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'Astro', 'Tailwind CSS', 'Electron', 'SQLite', 'Docker', 'Cloudflare', 'WhatsApp Business', 'Sentry'];
+
+// Números de Govly. Solo datos reales; actualizarlos cuando cambien.
+const numerosGovly = [
+  { valor: 27, texto: 'trámites en línea' },
+  { valor: 33, texto: 'barrios de Pilar' },
+  { valor: 200, mas: true, texto: 'pruebas automáticas' },
+  { valor: 3, texto: 'canales: web, correo y WhatsApp' },
+];
+
+const preguntas = [
+  {
+    p: '¿Cuánto cuesta un sistema?',
+    r: 'Depende de lo que haga. Después de la primera charla, que no tiene costo, te pasamos un presupuesto cerrado por etapas, para que sepas qué pagás y qué recibís en cada una.',
+  },
+  {
+    p: '¿Cuánto tarda?',
+    r: 'En pocas semanas ves una demo que funciona. Después entregamos por partes que ya se pueden usar, en vez de esperar meses a tenerlo todo.',
+  },
+  {
+    p: '¿De quién son los datos?',
+    r: 'De tu organización, siempre. Los guardamos cifrados y con copias de seguridad, y si un día dejás de trabajar con nosotros te los entregamos completos.',
+  },
+  {
+    p: '¿Trabajan solo con municipios?',
+    r: 'No. Govly es para municipios, pero hacemos sistemas para empresas, comercios e instituciones: ventas, caja, turnos, pedidos o lo que tu equipo necesite.',
+  },
+  {
+    p: '¿Qué pasa después de la entrega?',
+    r: 'Seguimos: soporte, copias de seguridad, vigilancia de errores y mejoras. Lo acordamos por mes, sin sorpresas.',
+  },
+  {
+    p: '¿Trabajan fuera de Pilar?',
+    r: 'Sí, con todo el país. Las reuniones pueden ser por videollamada o en persona.',
+  },
+];
 
 const servicios = [
   {
@@ -84,7 +122,7 @@ const datosEstructurados = {
   descripcion="Desarrollamos sistemas web, integraciones y asistentes con inteligencia artificial hechos a la medida de cada organización. Paraguay."
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
-  <header class="sticky top-0 z-40 border-b border-linea/70 bg-niebla/90 backdrop-blur">
+  <header id="encabezado" class="sticky top-0 z-40 border-b border-transparent bg-niebla/80 backdrop-blur transition-[border-color,box-shadow] duration-300 data-[bajo]:border-linea/70 data-[bajo]:shadow-[0_8px_30px_-18px_rgba(18,26,43,0.35)]">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
       <a href="/" aria-label="Nexora Development, inicio"><Logo animado /></a>
       <nav aria-label="Principal" class="hidden items-center gap-7 text-[0.95rem] text-gris md:flex">
@@ -92,32 +130,41 @@ const datosEstructurados = {
         <a class="hover:text-medianoche" href="#servicios">Qué hacemos</a>
         <a class="hover:text-medianoche" href="#como-trabajamos">Cómo trabajamos</a>
         <a class="hover:text-medianoche" href="#equipo">Equipo</a>
+        <a class="hover:text-medianoche" href="#preguntas">Preguntas</a>
       </nav>
-      <a href="#contacto" class="py-2 text-sm font-semibold text-medianoche underline decoration-azul decoration-2 underline-offset-[6px] hover:decoration-medianoche">
-        Escribinos
+      <a href="#contacto" class="rounded-full bg-medianoche px-4 py-2 text-sm font-semibold text-niebla transition hover:bg-azul">
+        Agendá una demo
       </a>
     </div>
   </header>
 
   <main id="contenido">
     <!-- Inicio: el título junto a capturas reales de Govly (panel en la computadora y portal en el celular). -->
-    <section class="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+    <section class="relative isolate overflow-hidden">
+     <div class="fondo-inicio" aria-hidden="true"><span class="mancha mancha-1"></span><span class="mancha mancha-2"></span></div>
+     <div class="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
       <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
         <div>
-          <p class="font-display text-sm font-bold tracking-[0.2em] text-azul uppercase">{empresa.bajada}</p>
-          <h1 class="mt-5 font-display text-[2.4rem] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-6xl">
-            Software moderno que crece con tu organización<span class="ml-1 inline-block size-[0.17em] rounded-full bg-azul align-baseline"></span>
+          <p class="entrar inline-flex items-center gap-2 rounded-full border border-azul/20 bg-white/70 px-3 py-1 font-display text-xs font-bold tracking-[0.2em] text-azul uppercase">
+            <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-azul/60 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-azul"></span></span>
+            {empresa.bajada}
+          </p>
+          <h1 class="entrar mt-5 font-display text-[2.4rem] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-6xl" style="--d:100ms">
+            Software moderno que <span class="degrade">crece</span> con tu organización<span class="ml-1 inline-block size-[0.17em] rounded-full bg-azul align-baseline"></span>
           </h1>
-          <p class="mt-7 max-w-2xl text-lg leading-relaxed text-gris sm:text-xl">
+          <p class="entrar mt-7 max-w-2xl text-lg leading-relaxed text-gris sm:text-xl" style="--d:200ms">
             Somos un equipo paraguayo de desarrollo. Construimos sistemas web, integraciones y asistentes con inteligencia artificial versátiles y escalables, pensados para cómo trabajás hoy y para lo que viene.
           </p>
-          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#contacto" class="rounded-full bg-azul px-6 py-3 font-semibold text-white hover:bg-[#2443c9]">Contanos tu proyecto</a>
+          <div class="entrar mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style="--d:300ms">
+            <a href="#contacto" class="group inline-flex items-center gap-2 rounded-full bg-azul px-6 py-3 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(47,84,235,0.7)] transition hover:-translate-y-0.5 hover:bg-[#2443c9]">
+              Agendá una demo de 20 minutos
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
             <a href="#proyectos" class="font-semibold text-medianoche underline decoration-azul decoration-2 underline-offset-[6px] hover:decoration-medianoche">Ver lo que hicimos</a>
           </div>
         </div>
-        <a href="#proyectos" class="relative block pr-[14%] pb-[10%] sm:pr-[12%]" aria-label="Ver Govly, el sistema municipal que hicimos">
-          <figure class="overflow-hidden rounded-xl border border-medianoche/10 bg-medianoche shadow-[0_30px_80px_-25px_rgba(18,26,43,0.45)]">
+        <a href="#proyectos" class="entrar group relative block pr-[14%] pb-[10%] sm:pr-[12%]" style="--d:250ms" aria-label="Ver Govly, el sistema municipal que hicimos">
+          <figure class="overflow-hidden transition duration-500 group-hover:-translate-y-1 rounded-xl border border-medianoche/10 bg-medianoche shadow-[0_30px_80px_-25px_rgba(18,26,43,0.45)]">
             <div class="flex gap-1.5 border-b border-white/10 px-3 py-2.5" aria-hidden="true">
               <span class="size-2 rounded-full bg-white/20"></span>
               <span class="size-2 rounded-full bg-white/20"></span>
@@ -125,21 +172,32 @@ const datosEstructurados = {
             </div>
             <img src="/proyectos/govly-panel.webp" alt="Panel de administración de Govly con lo recaudado en el mes, impuestos pendientes y pagos" width="1600" height="1000" fetchpriority="high" class="block h-auto w-full" />
           </figure>
-          <figure class="absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[1.4rem] border-[5px] border-medianoche bg-medianoche shadow-[0_25px_60px_-15px_rgba(18,26,43,0.55)]">
+          <figure class="flotar absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[1.4rem] border-[5px] border-medianoche bg-medianoche shadow-[0_25px_60px_-15px_rgba(18,26,43,0.55)]">
             <img src="/proyectos/govly-celular.webp" alt="Portal del ciudadano de Govly en el celular" width="780" height="1688" class="block h-auto w-full" />
           </figure>
         </a>
+      </div>
+     </div>
+    </section>
+
+    <!-- Cinta de tecnologías -->
+    <section aria-label="Tecnologías que usamos" class="border-y border-linea bg-white py-5">
+      <div class="cinta overflow-hidden">
+        <ul class="cinta-pista gap-12 pr-12 font-display text-lg font-semibold whitespace-nowrap text-gris/80">
+          {tecnologias.map((t) => <li>{t}</li>)}
+          {tecnologias.map((t) => <li aria-hidden="true">{t}</li>)}
+        </ul>
       </div>
     </section>
 
     <!-- Proyectos -->
     <section id="proyectos" class="oscuro bg-medianoche text-niebla">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Proyectos</h2>
-        <p class="mt-4 max-w-xl text-lg text-niebla/75">Sistemas que ya están en uso o en camino, con la gente que los usa todos los días.</p>
+        <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Proyectos</h2>
+        <p class="revelar mt-4 max-w-xl text-lg text-niebla/75" style="--d:100ms">Sistemas que ya están en uso o en camino, con la gente que los usa todos los días.</p>
 
         {destacado && (
-          <article class="mt-14 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <article class="revelar mt-14 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
             <div>
               <p class="text-celeste">{destacado.cliente}</p>
               <h3 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{destacado.nombre}</h3>
@@ -153,15 +211,24 @@ const datosEstructurados = {
                   </li>
                 ))}
               </ul>
+              <dl class="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {numerosGovly.map((n) => (
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                    <dt class="sr-only">{n.texto}</dt>
+                    <dd class="font-display text-3xl font-bold text-white"><span data-contar={n.valor}>{n.valor}</span>{n.mas && '+'}</dd>
+                    <dd class="mt-1 text-xs leading-snug text-niebla/65">{n.texto}</dd>
+                  </div>
+                ))}
+              </dl>
               <p class="mt-8 text-sm text-niebla/60">Hecho con {destacado.tecnologias.join(', ')}.</p>
               {destacado.enlace && (
-                <a href={destacado.enlace.url} target="_blank" rel="noopener" class="mt-8 inline-block rounded-full bg-celeste px-6 py-3 font-semibold text-medianoche hover:bg-white">
+                <a href={destacado.enlace.url} target="_blank" rel="noopener" class="mt-8 inline-block rounded-full bg-celeste px-6 py-3 font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">
                   {destacado.enlace.texto}
                 </a>
               )}
             </div>
             {destacado.imagen && (
-              <figure class="self-start overflow-hidden rounded-xl border border-white/15 bg-medianoche-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)]">
+              <figure class="self-start overflow-hidden rounded-xl border border-white/15 bg-medianoche-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_40px_90px_-20px_rgba(110,168,255,0.35)]">
                 <div class="flex gap-1.5 border-b border-white/10 px-4 py-3" aria-hidden="true">
                   <span class="size-2.5 rounded-full bg-white/20"></span>
                   <span class="size-2.5 rounded-full bg-white/20"></span>
@@ -176,7 +243,7 @@ const datosEstructurados = {
         {otros.length > 0 && (
           <ul class="mt-20 grid gap-16 border-t border-white/15 pt-12">
             {otros.map((p) => (
-              <li class="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+              <li class="revelar grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
                 <div>
                   <p class="text-sm text-celeste">{p.cliente}</p>
                   <h3 class="mt-1 font-display text-2xl font-bold sm:text-3xl">{p.nombre}</h3>
@@ -203,14 +270,14 @@ const datosEstructurados = {
     <!-- Qué hacemos -->
     <section id="servicios" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
       <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
-        <div>
+        <div class="revelar">
           <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Qué hacemos</h2>
           <p class="mt-4 max-w-sm text-lg text-gris">Para empresas, instituciones y municipios. Si tu problema se resuelve con software, lo charlamos.</p>
         </div>
         <dl class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {servicios.map((s) => (
-            <div class="border-t-2 border-medianoche pt-5">
-              <svg class="size-10 rounded-lg bg-azul/10 p-2 text-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icono}></svg>
+          {servicios.map((s, i) => (
+            <div class="revelar group border-t-2 border-medianoche pt-5 transition-colors duration-300 hover:border-azul" style={`--d:${i * 90}ms`}>
+              <svg class="size-10 rounded-lg bg-azul/10 p-2 text-azul transition duration-300 group-hover:-translate-y-1 group-hover:bg-azul group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icono}></svg>
               <dt class="mt-4 font-display text-xl font-bold">{s.titulo}</dt>
               <dd class="mt-3 leading-relaxed text-gris">{s.texto}</dd>
             </div>
@@ -222,10 +289,10 @@ const datosEstructurados = {
     <!-- Cómo trabajamos: es una secuencia real, por eso va numerada. -->
     <section id="como-trabajamos" class="border-y border-linea bg-white">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Cómo trabajamos</h2>
+        <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Cómo trabajamos</h2>
         <ol class="mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
           {pasos.map((p, i) => (
-            <li class="relative">
+            <li class="revelar paso relative pt-6" style={`--d:${i * 140}ms`}>
               <span class="font-display text-5xl font-bold text-azul" aria-hidden="true">{i + 1}</span>
               <h3 class="mt-3 font-display text-xl font-bold">{p.titulo}</h3>
               <p class="mt-2 leading-relaxed text-gris">{p.texto}</p>
@@ -237,13 +304,13 @@ const datosEstructurados = {
 
     <!-- Equipo -->
     <section id="equipo" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Equipo</h2>
-      <p class="mt-4 max-w-xl text-lg text-gris">Las personas que van a atender tu proyecto, de la primera reunión al soporte.</p>
+      <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Equipo</h2>
+      <p class="revelar mt-4 max-w-xl text-lg text-gris">Las personas que van a atender tu proyecto, de la primera reunión al soporte.</p>
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {equipo.map((persona) => {
+        {equipo.map((persona, i) => {
           const iniciales = persona.nombre.split(' ').map((n) => n[0]).join('').slice(0, 2);
           return (
-            <li class="flex items-center gap-4">
+            <li class="revelar flex items-center gap-4" style={`--d:${i * 100}ms`}>
               {persona.foto ? (
                 <img src={persona.foto} alt="" width="160" height="160" loading="lazy" class="size-20 shrink-0 rounded-full object-cover" />
               ) : (
@@ -259,16 +326,37 @@ const datosEstructurados = {
       </ul>
     </section>
 
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" class="border-t border-linea bg-white">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_2fr]">
+        <div class="revelar">
+          <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Preguntas frecuentes</h2>
+          <p class="mt-4 max-w-sm text-lg text-gris">Lo que más nos preguntan antes de empezar.</p>
+        </div>
+        <div class="divide-y divide-linea border-y border-linea">
+          {preguntas.map((q, i) => (
+            <details class="pregunta revelar group" style={`--d:${i * 60}ms`}>
+              <summary class="flex items-center justify-between gap-6 py-5 font-display text-lg font-bold transition-colors hover:text-azul">
+                {q.p}
+                <span class="flecha grid size-8 shrink-0 place-items-center rounded-full border border-linea text-xl leading-none text-azul transition-transform duration-300" aria-hidden="true">+</span>
+              </summary>
+              <p class="max-w-[62ch] pb-6 leading-relaxed text-gris">{q.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <!-- Contacto -->
     <section id="contacto" class="oscuro bg-medianoche text-niebla">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
-          <h2 class="font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">Contanos qué necesitás</h2>
-          <p class="mt-5 max-w-xl text-lg text-niebla/80">Respondemos en el día. La primera charla no tiene costo y no te compromete a nada.</p>
+          <h2 class="revelar font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">Agendá una demo de 20 minutos</h2>
+          <p class="revelar mt-5 max-w-xl text-lg text-niebla/80" style="--d:100ms">Contanos qué necesitás y te mostramos un sistema funcionando. Respondemos en el día; la primera charla no tiene costo y no te compromete a nada.</p>
         </div>
-        <div class="flex flex-col gap-4">
+        <div class="revelar flex flex-col gap-4" style="--d:200ms">
           {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-celeste px-6 py-4 text-center font-semibold text-medianoche hover:bg-white">
+            <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-celeste px-6 py-4 text-center font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">
               Escribir por WhatsApp
               <span class="block text-sm font-normal">{empresa.whatsappVisible}</span>
             </a>
@@ -294,4 +382,68 @@ const datosEstructurados = {
       <span class="flex gap-5"><a href="/aviso-legal" class="hover:text-niebla">Aviso legal</a><a href="/privacidad" class="hover:text-niebla">Política de privacidad</a></span>
     </div>
   </footer>
+
+  {whatsapp && (
+    <a
+      id="whatsapp-flotante"
+      href={whatsapp}
+      target="_blank"
+      rel="noopener"
+      aria-label="Escribir por WhatsApp"
+      class="fixed right-4 bottom-4 z-40 grid size-14 translate-y-24 place-items-center rounded-full bg-[#25d366] text-white opacity-0 shadow-[0_12px_30px_-8px_rgba(18,26,43,0.5)] transition duration-300 data-[ver]:translate-y-0 data-[ver]:opacity-100 md:hidden"
+    >
+      <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+    </a>
+  )}
 </Base>
+
+<script>
+  // Aparecer al bajar, contadores, sombra del encabezado y botón flotante de WhatsApp.
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('visible');
+        observador.unobserve(e.target);
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+
+  // Los números cuentan desde 0 la primera vez que se ven. Sin JS o con "reducir movimiento" quedan fijos.
+  if (!quieto) {
+    const contador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        contador.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const fin = Number(el.dataset.contar);
+        const inicio = performance.now();
+        const paso = (t: number) => {
+          const p = Math.min((t - inicio) / 1400, 1);
+          el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(paso);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(paso);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-contar]').forEach((el) => contador.observe(el));
+  }
+
+  const encabezado = document.getElementById('encabezado');
+  const flotante = document.getElementById('whatsapp-flotante');
+  const contacto = document.getElementById('contacto');
+  const alBajar = () => {
+    const y = scrollY;
+    encabezado?.toggleAttribute('data-bajo', y > 8);
+    // El botón aparece después del inicio y se esconde en "Contacto", donde ya está el de WhatsApp.
+    const enContacto = contacto ? contacto.getBoundingClientRect().top < innerHeight : false;
+    flotante?.toggleAttribute('data-ver', y > 500 && !enContacto);
+  };
+  addEventListener('scroll', alBajar, { passive: true });
+  alBajar();
+</script>
