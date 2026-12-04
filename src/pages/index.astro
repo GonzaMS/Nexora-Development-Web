@@ -127,6 +127,7 @@ const datosEstructurados = {
       <a href="/" aria-label="Nexora Development, inicio"><Logo animado /></a>
       <nav aria-label="Principal" class="hidden items-center gap-7 text-[0.95rem] text-gris md:flex">
         <a class="hover:text-medianoche" href="#proyectos">Proyectos</a>
+        <a class="hover:text-medianoche" href="/govly">Govly</a>
         <a class="hover:text-medianoche" href="#servicios">Qué hacemos</a>
         <a class="hover:text-medianoche" href="#como-trabajamos">Cómo trabajamos</a>
         <a class="hover:text-medianoche" href="#equipo">Equipo</a>
@@ -221,11 +222,18 @@ const datosEstructurados = {
                 ))}
               </dl>
               <p class="mt-8 text-sm text-niebla/60">Hecho con {destacado.tecnologias.join(', ')}.</p>
-              {destacado.enlace && (
-                <a href={destacado.enlace.url} target="_blank" rel="noopener" class="mt-8 inline-block rounded-full bg-celeste px-6 py-3 font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">
-                  {destacado.enlace.texto}
-                </a>
-              )}
+              <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                {destacado.pagina && (
+                  <a href={destacado.pagina} class="inline-block rounded-full bg-celeste px-6 py-3 font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">
+                    Conocé {destacado.nombre}
+                  </a>
+                )}
+                {destacado.enlace && (
+                  <a href={destacado.enlace.url} target="_blank" rel="noopener" class="font-semibold text-celeste underline underline-offset-4 hover:text-white">
+                    {destacado.enlace.texto}
+                  </a>
+                )}
+              </div>
             </div>
             {destacado.imagen && (
               <figure class="self-start overflow-hidden rounded-xl border border-white/15 bg-medianoche-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_40px_90px_-20px_rgba(110,168,255,0.35)]">

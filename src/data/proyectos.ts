@@ -10,6 +10,8 @@ export type Proyecto = {
   tecnologias: string[];
   imagen?: { src: string; alt: string };
   enlace?: { texto: string; url: string };
+  // Página propia en esta web (por ejemplo, /govly).
+  pagina?: string;
 };
 
 export const proyectos: Proyecto[] = [
@@ -34,6 +36,7 @@ export const proyectos: Proyecto[] = [
       alt: 'Pantalla de inicio del portal del ciudadano de Govly en la Municipalidad de Pilar',
     },
     enlace: { texto: 'Probar la demo', url: 'https://pilar-demo.pages.dev' },
+    pagina: '/govly',
   },
   {
     nombre: 'Sistema de ventas, caja y cuotas',

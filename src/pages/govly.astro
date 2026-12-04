@@ -1,0 +1,263 @@
+---
+// Página de Govly para municipios: qué es, qué hace, seguridad, cómo se empieza y contacto.
+// Solo datos reales; si cambia algo del sistema, actualizarlo acá y en src/data/proyectos.ts.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { empresa } from '../data/empresa';
+
+const whatsapp =
+  empresa.whatsapp && `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent('Hola, quiero ver una demo de Govly para mi municipalidad.')}`;
+const demo = 'https://pilar-demo.pages.dev';
+
+const lados = [
+  {
+    titulo: 'Para el ciudadano',
+    texto: 'Desde el celular, sin instalar nada y sin hacer fila.',
+    items: [
+      'Ve su deuda y paga sus impuestos y tasas en línea',
+      'Inicia trámites y sigue su expediente paso a paso',
+      'Recibe avisos de vencimientos y novedades por WhatsApp y correo',
+      'Hace consultas y reclamos con foto, por la web o por WhatsApp',
+      'Descarga sus comprobantes cuando los necesita',
+    ],
+  },
+  {
+    titulo: 'Para la municipalidad',
+    texto: 'Cada oficina trabaja en el mismo sistema, con su parte.',
+    items: [
+      'Caja con cobro en ventanilla y pagos en línea acreditados solos',
+      'Expedientes que pasan de oficina en oficina con historial',
+      'Bandeja de consultas y reclamos con respuestas rápidas',
+      'Reportes de recaudación y morosidad por barrio, al día',
+      'Avisos masivos a los ciudadanos por WhatsApp y correo',
+    ],
+  },
+];
+
+const funciones = [
+  { t: 'Pagos en línea y caja', d: 'El ciudadano paga desde el celular y la caja lo ve al instante. En ventanilla, el cobro queda registrado con quién cobró y cuándo.', i: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>' },
+  { t: 'Trámites y expedientes', d: 'Catálogo de trámites con sus requisitos y costo. Cada expediente tiene número, recorrido por oficinas y estado visible para el ciudadano.', i: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>' },
+  { t: 'WhatsApp oficial', d: 'Menú automático para ver la deuda, los trámites y los requisitos; reclamos con foto y ubicación; y una persona de la municipalidad cuando hace falta.', i: '<path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.7A9 9 0 1 1 21 12z"/>' },
+  { t: 'Consultas y reclamos', d: 'Todo lo que escriben los ciudadanos llega a una bandeja por oficina. Los reclamos se convierten en tareas y, al terminarlas, se avisa al ciudadano.', i: '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>' },
+  { t: 'Reportes', d: 'Recaudación por día, por rubro y por cajero; morosidad por barrio; trámites y consultas atendidos. Se descargan en planilla.', i: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
+  { t: 'Avisos', d: 'Recordatorios de vencimiento, comprobantes de pago y comunicados a todos los ciudadanos, por WhatsApp, correo o en el portal.', i: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' },
+];
+
+const seguridad = [
+  { t: 'Datos de cada municipio separados', d: 'La base de datos no deja que una municipalidad vea los datos de otra, aunque haya un error en el programa.' },
+  { t: 'Verificación en dos pasos', d: 'El personal entra con contraseña y un código del celular. Las sesiones se cierran solas.' },
+  { t: 'Registro de quién vio qué', d: 'Cada vez que un funcionario consulta los datos de un ciudadano queda anotado, y el ciudadano puede verlo.' },
+  { t: 'Copias de seguridad cifradas', d: 'Copias automáticas fuera del servidor principal y una base de reserva lista para tomar el lugar.' },
+  { t: 'Alertas ante movimientos raros', d: 'Si una cuenta del personal hace algo fuera de lo normal, nos avisa al momento y se puede bloquear.' },
+  { t: 'Protección en la red', d: 'Todo pasa por Cloudflare, con conexiones cifradas y defensa contra ataques.' },
+];
+
+const pasos = [
+  { t: 'Demo con tu municipalidad', d: 'Te mostramos Govly funcionando con el nombre y el escudo de tu municipio, en 20 minutos.' },
+  { t: 'Cargamos tus datos', d: 'Pasamos a Govly el padrón de contribuyentes, inmuebles y deudas desde el sistema que usan hoy.' },
+  { t: 'Capacitamos al personal', d: 'Cada oficina aprende su parte: caja, trámites, consultas y reportes.' },
+  { t: 'Te acompañamos', d: 'Soporte, mejoras y copias de seguridad, con un acuerdo mensual claro.' },
+];
+
+const preguntas = [
+  { p: '¿Tenemos que comprar servidores?', r: 'No. Govly funciona en servidores que operamos nosotros. La municipalidad solo necesita computadoras con internet.' },
+  { p: '¿El ciudadano tiene que instalar algo?', r: 'No. Entra desde el navegador del celular o la computadora, o escribe al WhatsApp de la municipalidad.' },
+  { p: '¿Qué pasa con los datos que ya tenemos?', r: 'Los pasamos a Govly: contribuyentes, inmuebles y deudas. Lo revisamos con ustedes antes de empezar a usarlo.' },
+  { p: '¿De quién son los datos?', r: 'De la municipalidad, siempre. Si un día deja de usar Govly, se los entregamos completos.' },
+  { p: '¿Se puede usar el dominio de la municipalidad?', r: 'Sí. El portal tiene el nombre y el escudo del municipio, y se puede llegar desde la página oficial de la municipalidad.' },
+  { p: '¿Cuánto cuesta?', r: 'Depende del tamaño del municipio y de lo que haya que migrar. Después de la demo te pasamos un presupuesto cerrado.' },
+];
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Govly',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: 'Sistema de gestión municipal: pagos en línea, caja, trámites, expedientes, consultas y avisos por WhatsApp.',
+  url: new URL('/govly', Astro.site).href,
+  publisher: { '@type': 'Organization', name: empresa.nombre },
+};
+---
+
+<Base
+  titulo={`Govly — Sistema de gestión municipal · ${empresa.nombre}`}
+  descripcion="Govly es el sistema para que tu municipalidad cobre, atienda y haga trámites en línea: pagos, caja, expedientes, consultas y avisos por WhatsApp. Paraguay."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+
+  <header class="sticky top-0 z-40 border-b border-linea/70 bg-niebla/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6">
+      <a href="/" aria-label="Nexora Development, inicio"><Logo /></a>
+      <nav aria-label="Govly" class="hidden items-center gap-7 text-[0.95rem] text-gris md:flex">
+        <a class="hover:text-medianoche" href="#que-hace">Qué hace</a>
+        <a class="hover:text-medianoche" href="#seguridad">Seguridad</a>
+        <a class="hover:text-medianoche" href="#como-empezar">Cómo empezar</a>
+        <a class="hover:text-medianoche" href="#preguntas">Preguntas</a>
+      </nav>
+      <a href="#contacto" class="rounded-full bg-medianoche px-4 py-2 text-sm font-semibold text-niebla transition hover:bg-azul">Pedí una demo</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="relative isolate overflow-hidden">
+      <div class="fondo-inicio" aria-hidden="true"><span class="mancha mancha-1"></span><span class="mancha mancha-2"></span></div>
+      <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+        <div>
+          <nav aria-label="Ubicación" class="entrar text-sm text-gris">
+            <a href="/" class="hover:text-medianoche">Inicio</a> <span aria-hidden="true">/</span> Govly
+          </nav>
+          <p class="entrar mt-5 font-display text-xs font-bold tracking-[0.2em] text-azul uppercase" style="--d:50ms">Govly · Sistema de gestión municipal</p>
+          <h1 class="entrar mt-4 font-display text-[2.4rem] leading-[1.04] font-bold tracking-[-0.03em] text-balance sm:text-6xl" style="--d:100ms">
+            Tu municipalidad, abierta las <span class="degrade">24 horas</span>
+          </h1>
+          <p class="entrar mt-7 max-w-xl text-lg leading-relaxed text-gris sm:text-xl" style="--d:200ms">
+            Los ciudadanos pagan, hacen trámites y consultan desde el celular o por WhatsApp. Los funcionarios cobran, atienden expedientes y ven la recaudación en el mismo sistema.
+          </p>
+          <div class="entrar mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style="--d:300ms">
+            <a href="#contacto" class="group inline-flex items-center gap-2 rounded-full bg-azul px-6 py-3 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(47,84,235,0.7)] transition hover:-translate-y-0.5 hover:bg-[#2443c9]">
+              Pedí una demo de 20 minutos
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+            <a href={demo} target="_blank" rel="noopener" class="font-semibold text-medianoche underline decoration-azul decoration-2 underline-offset-[6px] hover:decoration-medianoche">Probar la demo</a>
+          </div>
+          <p class="entrar mt-8 text-sm text-gris" style="--d:400ms">En implementación en la <strong class="text-medianoche">Municipalidad de Pilar</strong>, Ñeembucú.</p>
+        </div>
+        <div class="entrar relative pr-[14%] pb-[10%] sm:pr-[12%]" style="--d:250ms">
+          <figure class="overflow-hidden rounded-xl border border-linea bg-white shadow-[0_30px_80px_-30px_rgba(18,26,43,0.45)]">
+            <img src="/proyectos/govly-panel.webp" alt="Panel de la municipalidad en Govly con lo recaudado en el mes, impuestos pendientes y pagos" width="1600" height="1000" fetchpriority="high" class="block h-auto w-full" />
+          </figure>
+          <figure class="absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[1.4rem] border-4 border-medianoche bg-medianoche shadow-[0_25px_60px_-20px_rgba(18,26,43,0.6)]">
+            <img src="/proyectos/govly-celular.webp" alt="Portal del ciudadano de Govly en el celular" width="780" height="1688" class="block h-auto w-full" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-linea bg-white">
+      <div class="mx-auto grid max-w-6xl gap-6 px-4 py-20 sm:px-6 sm:py-24 md:grid-cols-2">
+        {lados.map((l, n) => (
+          <div class="revelar rounded-2xl border border-linea bg-niebla p-7 sm:p-9" style={`--d:${n * 100}ms`}>
+            <h2 class="font-display text-2xl font-bold tracking-tight sm:text-3xl">{l.titulo}</h2>
+            <p class="mt-2 text-gris">{l.texto}</p>
+            <ul class="mt-6 grid gap-3">
+              {l.items.map((i) => (
+                <li class="flex gap-3 leading-snug">
+                  <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0 text-azul" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="que-hace" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Qué hace Govly</h2>
+      <p class="revelar mt-4 max-w-xl text-lg text-gris" style="--d:100ms">Todo lo que la municipalidad atiende con el ciudadano, en un solo sistema.</p>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {funciones.map((f, n) => (
+          <article class="revelar rounded-2xl border border-linea bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-25px_rgba(18,26,43,0.35)]" style={`--d:${(n % 3) * 80}ms`}>
+            <svg class="size-10 rounded-lg bg-azul/10 p-2 text-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={f.i}></svg>
+            <h3 class="mt-4 font-display text-xl font-bold">{f.t}</h3>
+            <p class="mt-2 leading-relaxed text-gris">{f.d}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="seguridad" class="oscuro bg-medianoche text-niebla">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Datos cuidados</h2>
+        <p class="revelar mt-4 max-w-2xl text-lg text-niebla/75" style="--d:100ms">Govly guarda datos personales y plata de la municipalidad. Lo construimos para cuidarlos desde el primer día.</p>
+        <dl class="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {seguridad.map((s, n) => (
+            <div class="revelar border-t border-white/15 pt-5" style={`--d:${(n % 3) * 80}ms`}>
+              <dt class="font-display text-lg font-bold text-white">{s.t}</dt>
+              <dd class="mt-2 leading-relaxed text-niebla/75">{s.d}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="revelar mt-12 text-sm text-niebla/60">Cómo se tratan los datos de los ciudadanos: <a href="/privacidad/govly" class="text-celeste underline underline-offset-4">política de privacidad de Govly</a>.</p>
+      </div>
+    </section>
+
+    <section id="como-empezar" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <h2 class="revelar font-display text-4xl font-bold tracking-tight sm:text-5xl">Cómo se empieza</h2>
+      <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {pasos.map((p, n) => (
+          <li class="revelar" style={`--d:${n * 80}ms`}>
+            <span class="font-display text-sm font-bold tracking-[0.15em] text-azul">{String(n + 1).padStart(2, '0')}</span>
+            <h3 class="mt-2 font-display text-xl font-bold">{p.t}</h3>
+            <p class="mt-2 leading-relaxed text-gris">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="preguntas" class="border-t border-linea bg-white">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_2fr]">
+        <div class="revelar">
+          <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">Preguntas frecuentes</h2>
+          <p class="mt-4 max-w-sm text-lg text-gris">Lo que más nos preguntan las municipalidades.</p>
+        </div>
+        <div class="divide-y divide-linea border-y border-linea">
+          {preguntas.map((q, i) => (
+            <details class="pregunta revelar group" style={`--d:${i * 60}ms`}>
+              <summary class="flex items-center justify-between gap-6 py-5 font-display text-lg font-bold transition-colors hover:text-azul">
+                {q.p}
+                <span class="flecha grid size-8 shrink-0 place-items-center rounded-full border border-linea text-xl leading-none text-azul transition-transform duration-300" aria-hidden="true">+</span>
+              </summary>
+              <p class="max-w-[62ch] pb-6 leading-relaxed text-gris">{q.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="oscuro bg-medianoche text-niebla">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          <h2 class="revelar font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">Mirá Govly con tu municipalidad</h2>
+          <p class="revelar mt-5 max-w-xl text-lg text-niebla/80" style="--d:100ms">En 20 minutos te mostramos cómo cobraría, atendería y avisaría tu municipio. Por videollamada o en persona, sin compromiso.</p>
+        </div>
+        <div class="revelar flex flex-col gap-4" style="--d:200ms">
+          {whatsapp && (
+            <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-celeste px-6 py-4 text-center font-semibold text-medianoche transition hover:-translate-y-0.5 hover:bg-white">
+              Escribir por WhatsApp
+              <span class="block text-sm font-normal">{empresa.whatsappVisible}</span>
+            </a>
+          )}
+          <a href={`mailto:${empresa.email}?subject=${encodeURIComponent('Demo de Govly')}`} class="rounded-full border border-niebla/30 px-6 py-4 text-center font-semibold hover:border-celeste hover:text-celeste">
+            Escribinos por correo
+            <span class="block text-sm font-normal">{empresa.email}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oscuro bg-medianoche text-niebla">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-4 py-8 text-sm text-niebla/60 sm:px-6">
+      <Logo oscuro />
+      <p>Govly es un sistema de {empresa.nombre}. {empresa.ciudad}, {new Date().getFullYear()}.</p>
+      <span class="flex gap-5"><a href="/aviso-legal" class="hover:text-niebla">Aviso legal</a><a href="/privacidad/govly" class="hover:text-niebla">Privacidad de Govly</a></span>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Aparecer al bajar (con "reducir movimiento" o sin JS, todo queda visible).
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('visible');
+        observador.unobserve(e.target);
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+</script>

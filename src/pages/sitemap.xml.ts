@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Páginas públicas. Una página nueva se agrega acá.
-const paginas = ['/', '/aviso-legal/', '/privacidad/', '/privacidad/govly/'];
+const paginas = ['/', '/govly/', '/aviso-legal/', '/privacidad/', '/privacidad/govly/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paginas.map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n');
